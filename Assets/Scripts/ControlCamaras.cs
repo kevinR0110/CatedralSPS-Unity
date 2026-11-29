@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Alterna entre la camara en primera persona y la orbital con la tecla C.
-// Esc libera el cursor y la tecla H muestra u oculta el panel de ayuda.
+// H muestra u oculta el panel de ayuda. La pausa la maneja MenuPausa.
 public class ControlCamaras : MonoBehaviour
 {
     public GameObject jugador;               // objeto Jugador (contiene la camara FPS)
@@ -10,6 +10,9 @@ public class ControlCamaras : MonoBehaviour
 
     private bool primeraPersona = true;
 
+    // Lo usa MenuPausa para saber si debe volver a bloquear el cursor
+    public bool EnPrimeraPersona { get { return primeraPersona; } }
+
     void Start()
     {
         AplicarModo();
@@ -17,6 +20,9 @@ public class ControlCamaras : MonoBehaviour
 
     void Update()
     {
+        // Durante la pausa no se procesan teclas ni clics
+        if (Time.timeScale == 0f) return;
+
         if (Input.GetKeyDown(KeyCode.C))
         {
             primeraPersona = !primeraPersona;
@@ -26,13 +32,8 @@ public class ControlCamaras : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.H) && panelAyuda != null)
             panelAyuda.SetActive(!panelAyuda.activeSelf);
 
-        // Esc libera el cursor; un clic lo vuelve a bloquear (solo en primera persona)
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-        else if (primeraPersona && Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked)
+        // Si el cursor se solto, un clic lo vuelve a bloquear (solo en primera persona)
+        if (primeraPersona && Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

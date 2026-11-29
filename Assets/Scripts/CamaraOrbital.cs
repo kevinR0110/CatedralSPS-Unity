@@ -15,6 +15,7 @@ public class CamaraOrbital : MonoBehaviour
 
     void LateUpdate()
     {
+        if (Time.timeScale == 0f) return;   // sin movimiento durante la pausa
         if (objetivo == null) return;
 
         // Mantener clic izquierdo o derecho para orbitar

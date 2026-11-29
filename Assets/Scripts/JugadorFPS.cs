@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Camara en primera persona: caminar con WASD, mirar con el mouse, correr con Shift.
+// Camara en primera persona: caminar con WASD, mirar con el mouse, correr con Shift y sonido de pasos por superficie.
 [RequireComponent(typeof(CharacterController))]
 public class JugadorFPS : MonoBehaviour
 {
@@ -9,6 +9,13 @@ public class JugadorFPS : MonoBehaviour
     public float velocidadCorrer = 7f;
     public float sensibilidadMouse = 2f;
     public float gravedad = -20f;
+
+    [Header("Sonidos de Pasos")]
+    public AudioSource audioSource;
+    public AudioClip walk1;                  // Sonido para Calle, Linea_Central, etc.
+    public AudioClip walk2;                  // Sonido para Suelo_General, Atrio y Parque
+    public float intervaloPasos = 0.5f;      // Tiempo entre cada paso
+    private float temporizadorPasos;
 
     private CharacterController controlador;
     private float rotacionVertical = 0f;     // angulo de arriba/abajo de la camara
@@ -24,6 +31,7 @@ public class JugadorFPS : MonoBehaviour
         // Solo mira alrededor cuando el cursor esta bloqueado
         if (Cursor.lockState == CursorLockMode.Locked) Mirar();
         Mover();
+        GestionarPasos();
     }
 
     void Mirar()
@@ -57,5 +65,45 @@ public class JugadorFPS : MonoBehaviour
 
         Vector3 movimiento = direccion * velocidad + Vector3.up * velocidadVertical;
         controlador.Move(movimiento * Time.deltaTime);
+    }
+
+    void GestionarPasos()
+    {
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
+        // Si se está moviendo (teclas presionadas) y está tocando el suelo
+        if ((horizontal != 0 || vertical != 0) && controlador.isGrounded && audioSource != null)
+        {
+            temporizadorPasos += Time.deltaTime;
+
+            // Ajustar la velocidad del sonido si va corriendo
+            float intervaloActual = Input.GetKey(KeyCode.LeftShift) ? intervaloPasos / 1.5f : intervaloPasos;
+
+            if (temporizadorPasos >= intervaloActual)
+            {
+                AudioClip clipActual = walk1; // Por defecto usa walk1 (para calle y línea central)
+
+                // Lanzar un rayo hacia abajo para detectar el piso exacto
+                RaycastHit hit;
+                if (Physics.Raycast(transform.position, Vector3.down, out hit, 2.5f))
+                {
+                    string nombreSuelo = hit.collider.gameObject.name;
+
+                    // Si pisas Suelo_General, Atrio o Parque, cambia a walk2 individualmente
+                    if (nombreSuelo.Contains("Suelo_General") || nombreSuelo.Contains("Atrio") || nombreSuelo.Contains("Parque"))
+                    {
+                        clipActual = walk2;
+                    }
+                }
+
+                audioSource.PlayOneShot(clipActual);
+                temporizadorPasos = 0f;
+            }
+        }
+        else
+        {
+            temporizadorPasos = intervaloPasos; // Reinicia el contador al detenerse
+        }
     }
 }

@@ -4,19 +4,15 @@ Recorrido virtual 3D de la Catedral de San Pedro Sula, Honduras, desarrollado en
 
 Proyecto individual de la asignatura **Computación Gráfica y Visual** (Ingeniería en Computación).
 
-**Autor:** Robert
-
----
-
-## Capturas
-
-| Exterior | Interior hacia el altar |
-|---|---|
-| ![Exterior](docs/exterior.png) | ![Interior](docs/interior.png) |
-
-| Vitral con Bloom | Con y sin postprocesado |
-|---|---|
-| ![Vitral](docs/vitral.png) | ![Efectos](docs/efectos.png) |
+**Autores:**
+Esther María García Balderramos-----CTA.: 202310130138 
+Roberto Carlos Morales Ordoñez-----CTA.: 202310110239 
+Pablo Andres Granados Centeno-----CTA.: 202310130148 
+Cindy Celeste Lopez Umanzor-----CTA.: 202110060144 
+Kisna Yadira Marmol Carcamo-----CTA.:202010020214 
+Jony Fernando Mejia Nuñez -----CTA.:202110130036 
+Kevin Alberto Ponce Ruiz-----CTA.: 202210130217 
+Diana Paola Urbina Cruz-----CTA.: 202210130011
 
 ---
 
@@ -161,19 +157,40 @@ Las medidas son **estimadas** a partir de fotografías y un boceto de la planta,
 
 ## Créditos y licencias
 
+### Texturas PBR
+
+Las texturas utilizadas en el proyecto fueron obtenidas de [ambientCG](https://ambientcg.com/), bajo licencia **CC0 (dominio público)**.
+
 | Recurso | Fuente | Licencia |
 |---|---|---|
-| Texturas PBR (estuco, madera, concreto, baldosa, roca, metal, tejas, asfalto, césped) | [Poly Haven](https://polyhaven.com/textures) y [ambientCG](https://ambientcg.com/) | CC0 |
-| Campanas | Sintetizadas por código (Python y NumPy) | Propio |
-| Modelos 3D | Ninguno importado: todo se construyó con primitivas y código | Propio |
+| Concrete034 | [ambientCG](https://ambientcg.com/a/Concrete034) | CC0 |
+| WoodFloor051 | [ambientCG](https://ambientcg.com/a/WoodFloor051) | CC0 |
+| Concrete049 | [ambientCG](https://ambientcg.com/a/Concrete049) | CC0 |
+| Metal027 | [ambientCG](https://ambientcg.com/a/Metal027) | CC0 |
+| Ground111 | [ambientCG](https://ambientcg.com/a/Ground111) | CC0 |
+| Tiles141 | [ambientCG](https://ambientcg.com/a/Tiles141) | CC0 |
+| RoofingTiles011A | [ambientCG](https://ambientcg.com/a/RoofingTiles011A) | CC0 |
+| Road012A | [ambientCG](https://ambientcg.com/a/Road012A) | CC0 |
+
+**Mapas utilizados de cada textura:**
+
+De los archivos descargados, únicamente se utilizaron los siguientes mapas:
+
+| Archivo | Descripción | Uso en el proyecto |
+|---|---|---|
+| `JPG_Color.jpg` | Mapa de color (Color Map) | `MapaColor` |
+| `JPG_NormalGL.jpg` | Mapa de normales (Normal Map) | `MapaNormal` |
+| `JPG_Roughness.jpg` | Mapa de rugosidad (Roughness Map) | `MapaRugosidad` |
+
+Los mapas fueron incorporados a los materiales correspondientes para definir el color, el relieve superficial y la rugosidad de las diferentes superficies del entorno 3D.
+
+### Otros recursos
+
+| Recurso | Fuente | Licencia |
+|---|---|---|
+| Campanas | Sintetizadas mediante código utilizando Python y NumPy | Propio |
+| Modelos 3D | No se importaron modelos externos; todos fueron construidos mediante primitivas y código | Propio |
 
 Se utilizó Claude (Anthropic) como asistente de aprendizaje y depuración. El detalle de la declaración de uso de IA está en el informe técnico.
 
 ---
-
-## Documentación
-
-- Informe técnico (PDF).
-- Presentación del proyecto.
-- Video demostrativo de 3 a 5 minutos con el recorrido completo, grabado con el build.
-- Capturas y evidencias en la carpeta [`docs/`](docs/).

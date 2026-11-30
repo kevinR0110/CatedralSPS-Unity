@@ -4,15 +4,18 @@ Recorrido virtual 3D de la Catedral de San Pedro Sula, Honduras, desarrollado en
 
 Proyecto individual de la asignatura **Computación Gráfica y Visual** (Ingeniería en Computación).
 
-**Autores:**
-Esther María García Balderramos-----CTA.: 202310130138 
-Roberto Carlos Morales Ordoñez-----CTA.: 202310110239 
-Pablo Andres Granados Centeno-----CTA.: 202310130148 
-Cindy Celeste Lopez Umanzor-----CTA.: 202110060144 
-Kisna Yadira Marmol Carcamo-----CTA.:202010020214 
-Jony Fernando Mejia Nuñez -----CTA.:202110130036 
-Kevin Alberto Ponce Ruiz-----CTA.: 202210130217 
-Diana Paola Urbina Cruz-----CTA.: 202210130011
+## Autores
+
+| Nombre completo | Número de cuenta |
+|---|---|
+| Esther María García Balderramos | 202310130138 |
+| Roberto Carlos Morales Ordoñez | 202310110239 |
+| Pablo Andres Granados Centeno | 202310130148 |
+| Cindy Celeste Lopez Umanzor | 202110060144 |
+| Kisna Yadira Marmol Carcamo | 202010020214 |
+| Jony Fernando Mejia Nuñez | 202110130036 |
+| Kevin Alberto Ponce Ruiz | 202210130217 |
+| Diana Paola Urbina Cruz | 202210130011 |
 
 ---
 

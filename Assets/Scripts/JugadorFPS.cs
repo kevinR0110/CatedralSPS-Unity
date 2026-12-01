@@ -9,6 +9,7 @@ public class JugadorFPS : MonoBehaviour
     public float velocidadCorrer = 7f;
     public float sensibilidadMouse = 2f;
     public float gravedad = -20f;
+    public float alturaSalto = 1.2f;         // metros
 
     [Header("Sonidos de Pasos")]
     public AudioSource audioSource;
@@ -61,6 +62,7 @@ public class JugadorFPS : MonoBehaviour
 
         // Gravedad
         if (controlador.isGrounded && velocidadVertical < 0f) velocidadVertical = -2f;
+        if (controlador.isGrounded && Input.GetButtonDown("Jump")) velocidadVertical = Mathf.Sqrt(alturaSalto * -2f * gravedad);
         velocidadVertical += gravedad * Time.deltaTime;
 
         Vector3 movimiento = direccion * velocidad + Vector3.up * velocidadVertical;
